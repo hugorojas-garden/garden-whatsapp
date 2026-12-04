@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden - Prueba de conexión</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f5;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    main {
+      max-width: 480px;
+      margin: auto;
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+    }
+    button {
+      background: #128c7e;
+      color: white;
+      border: none;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+<main>
+  <h1>Garden</h1>
+  <h2>Automatización Comercial</h2>
+  <p>Prueba de registro integrado de WhatsApp Business.</p>
+  <p>No completar el registro del número comercial.</p>
+
+  <button id="connect" disabled onclick="launchSignup()">
+    Probar conexión con WhatsApp
+  </button>
+
+  <p id="status">Cargando Meta SDK...</p>
+</main>
+
+<script>
+  const status = document.getElementById('status');
+
+  window.fbAsyncInit = function() {
+    FB.init({
+      appId: '2399698964195900',
+      cookie: true,
+      xfbml: false,
+      version: 'v25.0'
+    });
+
+    document.getElementById('connect').disabled = false;
+    status.textContent = 'Meta SDK disponible.';
+  };
+
+  function launchSignup() {
+    FB.login(function(response) {
+      status.textContent = response.authResponse
+        ? 'Autorización recibida. Prueba finalizada.'
+        : 'Registro cancelado o no autorizado.';
+    }, {
+      config_id: '1129481743408720',
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: {
+        setup: {},
+        featureType: 'whatsapp_business_app_onboarding'
+      }
+    });
+  }
+</script>
+
+<script async defer crossorigin="anonymous"
+  src="https://connect.facebook.net/en_US/sdk.js">
+</script>
+
+</body>
+</html>
